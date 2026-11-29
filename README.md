@@ -38,3 +38,41 @@ CSD 403/
 ├── requirements.txt
 ├── README.md
 └── .gitignore
+
+## Unit 5 - Model Training and Hyperparameter Tuning
+
+### Model Comparison
+
+| Model | 5-Fold CV ROC-AUC |
+|---|---:|
+| Logistic Regression | 0.8270 |
+| Random Forest | 0.7988 |
+| XGBoost | 0.7980 |
+
+### Final Model Performance
+
+- Selected Model: Logistic Regression
+- Hyperparameter Tuning: GridSearchCV
+- Best Hyperparameter: C = 0.1
+- Tuned CV ROC-AUC: 0.8271
+- Final Test ROC-AUC: 0.8307
+- Accuracy: 67%
+- Macro F1-Score: 0.63
+- CV-Test AUC Gap: -0.0036
+
+### Model Selection Justification
+
+Logistic Regression was selected because it achieved
+the highest cross-validation ROC-AUC among all three
+candidate models.
+
+### Overfitting Analysis
+
+The cross-validation and test ROC-AUC scores are close,
+indicating no significant evidence of overfitting.
+Medium-risk classification remains comparatively weaker.
+
+### Generated Artifacts
+
+- artifacts/model.pkl
+- artifacts/label_encoder.pkl
