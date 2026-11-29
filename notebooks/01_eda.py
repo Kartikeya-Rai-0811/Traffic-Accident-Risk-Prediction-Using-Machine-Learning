@@ -57,11 +57,7 @@ df_baseline = df.copy()
 # Remove duplicate rows
 df_baseline = df_baseline.drop_duplicates()
 
-# Fill missing numerical values
-numeric_cols = df_baseline.select_dtypes(include=["int64", "float64"]).columns
-df_baseline[numeric_cols] = df_baseline[numeric_cols].fillna(
-    df_baseline[numeric_cols].median()
-)
+
 
 # Convert categorical columns
 categorical_cols = df_baseline.select_dtypes(include=["object", "str"]).columns
@@ -92,7 +88,15 @@ X_train, X_test, y_train, y_test = train_test_split(
     stratify=y
 )
 
-model = LogisticRegression(max_iter=1000)
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.impute import SimpleImputer
+
+model = make_pipeline(
+    SimpleImputer(strategy="median"),
+    StandardScaler(),
+    LogisticRegression(max_iter=2000)
+)
 model.fit(X_train, y_train)
 
 predictions = model.predict(X_test)
@@ -100,3 +104,16 @@ predictions = model.predict(X_test)
 print("\nBaseline Accuracy:", accuracy_score(y_test, predictions))
 print("\nClassification Report:")
 print(classification_report(y_test, predictions))
+
+from sklearn.metrics import roc_auc_score
+
+probabilities = model.predict_proba(X_test)
+
+auc_score = roc_auc_score(
+    y_test,
+    probabilities,
+    multi_class="ovr",
+    average="macro"
+)
+
+print("\nBaseline ROC-AUC:", round(auc_score, 4))
