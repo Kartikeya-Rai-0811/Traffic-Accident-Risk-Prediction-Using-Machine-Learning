@@ -3,224 +3,1359 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Traffic Accident Risk Prediction</title>
+    <title>Traffic Accident Risk Prediction | AI Risk Analyzer</title>
 
     <style>
-        * { box-sizing: border-box; }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+        :root {
+            --background: #030407;
+            --surface: rgba(15, 19, 31, 0.78);
+            --border: rgba(255, 255, 255, 0.09);
+            --cyan: #00e5ff;
+            --purple: #a855f7;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #0f172a;
-            color: white;
-            margin: 0;
-            padding: 30px;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            overflow-x: hidden;
         }
+
+        /* ANIMATED BACKGROUND */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .background::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+            background-size: 55px 55px;
+            mask-image: linear-gradient(to bottom, black, transparent 90%);
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(95px);
+            opacity: 0.3;
+            animation: float 12s ease-in-out infinite alternate;
+        }
+
+        .orb-one {
+            width: 400px;
+            height: 400px;
+            background: #0055ff;
+            top: -150px;
+            left: -150px;
+        }
+
+        .orb-two {
+            width: 350px;
+            height: 350px;
+            background: #8b00ff;
+            top: 25%;
+            right: -150px;
+            animation-delay: -5s;
+        }
+
+        .orb-three {
+            width: 300px;
+            height: 300px;
+            background: #00bcd4;
+            bottom: -150px;
+            left: 25%;
+            animation-delay: -8s;
+        }
+
+        @keyframes float {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+            to {
+                transform: translate(65px, -55px) scale(1.2);
+            }
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            width: 100%;
+            padding: 24px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            background: rgba(3, 4, 7, 0.65);
+            backdrop-filter: blur(20px);
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--cyan);
+        }
+
+        .nav-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #a7f3d0;
+            letter-spacing: 1px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 12px #10b981;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            50% {
+                opacity: 0.45;
+                box-shadow: 0 0 20px #10b981;
+            }
+        }
+
+        /* MAIN */
 
         .container {
-            max-width: 1050px;
+            max-width: 1200px;
             margin: auto;
+            padding: 65px 25px 80px;
         }
 
-        h1 { text-align: center; color: #38bdf8; }
-        .subtitle { text-align: center; color: #94a3b8; }
+        .hero {
+            text-align: center;
+            margin-bottom: 55px;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            background: rgba(0, 229, 255, 0.06);
+            color: var(--cyan);
+            border-radius: 50px;
+            padding: 10px 18px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 68px);
+            font-weight: 900;
+            line-height: 1.12;
+            letter-spacing: -3px;
+            margin-bottom: 22px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(
+                100deg,
+                var(--cyan),
+                #60a5fa,
+                var(--purple),
+                var(--cyan)
+            );
+            background-size: 250% 250%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 6s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .subtitle {
+            max-width: 650px;
+            margin: auto;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .stat {
+            padding: 15px 24px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.025);
+            min-width: 145px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 19px;
+            margin-bottom: 5px;
+        }
+
+        .stat span {
+            font-size: 11px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* FORM CARD */
 
         .card {
-            background: #1e293b;
-            padding: 30px;
-            border-radius: 15px;
-            margin-top: 25px;
+            position: relative;
+            padding: 42px;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            background: var(--surface);
+            backdrop-filter: blur(25px);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+            animation: fadeUp 1s ease both;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--cyan),
+                var(--purple),
+                transparent
+            );
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .card-header h2 {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .card-header p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .form-progress {
+            font-size: 12px;
+            color: var(--cyan);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            border-radius: 30px;
+            padding: 10px 16px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 4px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            margin-bottom: 35px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--cyan), var(--purple));
+            border-radius: 20px;
+            transition: width 0.4s ease;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--cyan);
+            margin: 32px 0 22px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border);
         }
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .field {
+            position: relative;
         }
 
         label {
             display: block;
-            margin-bottom: 7px;
-            font-size: 14px;
+            margin-bottom: 10px;
+            font-size: 12px;
+            font-weight: 600;
             color: #cbd5e1;
         }
 
-        input, select {
+        input,
+        select {
             width: 100%;
-            padding: 12px;
-            border-radius: 7px;
-            border: 1px solid #475569;
-            background: #0f172a;
+            min-width: 0;
+            padding: 15px 16px;
+            border-radius: 10px;
+            border: 1px solid #293244;
+            background: rgba(5, 9, 18, 0.85);
             color: white;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition:
+                border-color 0.25s ease,
+                box-shadow 0.25s ease,
+                transform 0.25s ease;
         }
 
-        button {
-            width: 100%;
-            padding: 15px;
-            margin-top: 25px;
-            background: #38bdf8;
-            color: #0f172a;
-            border: none;
-            border-radius: 8px;
-            font-size: 17px;
-            font-weight: bold;
+        input::placeholder {
+            color: #64748b;
+        }
+
+        input:hover,
+        select:hover {
+            border-color: rgba(0, 229, 255, 0.4);
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        select {
             cursor: pointer;
         }
 
-        button:hover { background: #0ea5e9; }
+        select option {
+            background: #101827;
+            color: white;
+        }
+
+        .field-hint {
+            font-size: 10px;
+            color: #64748b;
+            margin-top: 7px;
+        }
+
+        /* PREDICTION BUTTON */
+
+        .predict-button {
+            position: relative;
+            width: 100%;
+            min-height: 60px;
+            margin-top: 40px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(110deg, #00d9ff, #6d5dfc);
+            color: #020617;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            overflow: hidden;
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .predict-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                transparent
+            );
+            transform: skewX(-25deg);
+            transition: left 0.65s ease;
+        }
+
+        .predict-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 229, 255, 0.25);
+        }
+
+        .predict-button:hover::before {
+            left: 150%;
+        }
+
+        .predict-button:active {
+            transform: scale(0.99);
+        }
+
+        .predict-button:disabled {
+            opacity: 0.75;
+            cursor: wait;
+        }
+
+        .button-content {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(0, 0, 0, 0.2);
+            border-top-color: #020617;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        .predict-button.loading .spinner {
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* RESULT */
 
         .result {
+            --risk-color: var(--cyan);
+
+            margin-top: 35px;
+            padding: 35px;
+            border-radius: 18px;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            background: rgba(0, 229, 255, 0.035);
             text-align: center;
-            margin-top: 25px;
-            padding: 20px;
-            border-radius: 10px;
-            background: #334155;
+            animation: resultAppear 0.8s ease both;
         }
+
+        .result.low {
+            --risk-color: #22c55e;
+            border-color: rgba(34, 197, 94, 0.3);
+            background: rgba(34, 197, 94, 0.05);
+        }
+
+        .result.medium {
+            --risk-color: #facc15;
+            border-color: rgba(250, 204, 21, 0.3);
+            background: rgba(250, 204, 21, 0.05);
+        }
+
+        .result.high {
+            --risk-color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.3);
+            background: rgba(239, 68, 68, 0.05);
+        }
+
+        .result-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--muted);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .risk-indicator {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 30px;
+            color: var(--risk-color);
+            border: 1px solid var(--risk-color);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.05);
+            animation: indicatorPulse 2.5s ease-in-out infinite;
+        }
+
+        .risk-value {
+            font-size: clamp(30px, 5vw, 48px);
+            font-weight: 900;
+            color: var(--risk-color);
+            margin-bottom: 12px;
+        }
+
+        .risk-description {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            max-width: 480px;
+            margin: 0 auto 30px;
+        }
+
+        .confidence-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            max-width: 550px;
+            margin: 0 auto 12px;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        .confidence-header strong {
+            font-size: 20px;
+            color: white;
+        }
+
+        .confidence-track {
+            max-width: 550px;
+            height: 12px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .confidence-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: 20px;
+            background: var(--risk-color);
+            box-shadow: 0 0 15px var(--risk-color);
+            transition: width 1.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .disclaimer {
+            margin-top: 20px;
+            font-size: 11px;
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        /* ERROR */
 
         .error {
-            background: #7f1d1d;
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 20px;
+            margin-top: 25px;
+            padding: 18px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: #fca5a5;
+            border-radius: 12px;
+            font-size: 13px;
         }
 
-        @media (max-width: 800px) {
-            .grid { grid-template-columns: 1fr; }
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid var(--border);
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        footer span {
+            color: var(--cyan);
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes resultAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes indicatorPulse {
+            50% {
+                box-shadow: 0 0 35px var(--risk-color);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 20px;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+
+            .nav-status {
+                font-size: 9px;
+                letter-spacing: 0;
+            }
+
+            .container {
+                padding: 45px 15px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1.5px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+
+            .card {
+                padding: 25px 18px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .card-header h2 {
+                font-size: 20px;
+            }
+
+            .result {
+                padding: 25px 18px;
+            }
+
+            .stat {
+                min-width: 125px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
         }
     </style>
 </head>
 
 <body>
-<div class="container">
 
-    <h1>Traffic Accident Risk Prediction</h1>
-    <p class="subtitle">
-        Machine Learning-Based Accident Risk Assessment
-    </p>
+    <!-- ANIMATED BACKGROUND -->
+    <div class="background" aria-hidden="true">
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="orb orb-three"></div>
+    </div>
 
-    <div class="card">
-        <h2>Enter Traffic & Road Information</h2>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">TRAFFIC<span>AI.</span></div>
 
-        <form action="/predict" method="POST">
-            <div class="grid">
+        <div class="nav-status">
+            <div class="status-dot"></div>
+            ML PREDICTION SYSTEM
+        </div>
+    </nav>
 
-                <div>
-                    <label>City</label>
-                    <input type="text" name="City" required>
+    <main class="container">
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="badge">
+                ✦ MACHINE LEARNING POWERED
+            </div>
+
+            <h1>
+                Predict the Risk.<br>
+                <span class="gradient-text">Drive Safer.</span>
+            </h1>
+
+            <p class="subtitle">
+                An intelligent traffic accident risk assessment platform
+                powered by machine learning. Analyze road conditions,
+                weather, traffic patterns, and environmental factors
+                to estimate potential accident risk.
+            </p>
+
+            <div class="stats">
+
+                <div class="stat">
+                    <strong>18</strong>
+                    <span>Input Features</span>
                 </div>
 
-                <div>
-                    <label>Road Type</label>
-                    <input type="text" name="Road_Type" required>
+                <div class="stat">
+                    <strong>0.8307</strong>
+                    <span>Test ROC-AUC</span>
                 </div>
 
-                <div>
-                    <label>Road Condition</label>
-                    <input type="text" name="Road_Condition" required>
+                <div class="stat">
+                    <strong>3</strong>
+                    <span>Risk Categories</span>
                 </div>
 
-                <div>
-                    <label>Weather Condition</label>
-                    <input type="text" name="Weather_Condition" required>
-                </div>
-
-                <div>
-                    <label>Visibility (km)</label>
-                    <input type="number" step="any" name="Visibility_km" min="0" required>
-                </div>
-
-                <div>
-                    <label>Rainfall (mm)</label>
-                    <input type="number" step="any" name="Rainfall_mm" min="0" required>
-                </div>
-
-                <div>
-                    <label>Temperature (°C)</label>
-                    <input type="number" step="any" name="Temperature_C" required>
-                </div>
-
-                <div>
-                    <label>Hour (0–23)</label>
-                    <input type="number" name="Hour" min="0" max="23" required>
-                </div>
-
-                <div>
-                    <label>Day of Week</label>
-                    <select name="Day_of_Week" required>
-                        <option value="Monday">Monday</option>
-                        <option value="Tuesday">Tuesday</option>
-                        <option value="Wednesday">Wednesday</option>
-                        <option value="Thursday">Thursday</option>
-                        <option value="Friday">Friday</option>
-                        <option value="Saturday">Saturday</option>
-                        <option value="Sunday">Sunday</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label>Is Weekend?</label>
-                    <select name="Is_Weekend" required>
-                        <option value="0">No</option>
-                        <option value="1">Yes</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label>Traffic Volume</label>
-                    <input type="number" step="any" name="Traffic_Volume" min="0" required>
-                </div>
-
-                <div>
-                    <label>Average Speed (km/h)</label>
-                    <input type="number" step="any" name="Average_Speed_kmh" min="0" required>
-                </div>
-
-                <div>
-                    <label>Vehicle Density</label>
-                    <input type="number" step="any" name="Vehicle_Density" min="0" required>
-                </div>
-
-                <div>
-                    <label>Road Capacity</label>
-                    <input type="number" step="any" name="Road_Capacity" min="0" required>
-                </div>
-
-                <div>
-                    <label>Traffic Signal Delay (min)</label>
-                    <input type="number" step="any" name="Traffic_Signal_Delay_min" min="0" required>
-                </div>
-
-                <div>
-                    <label>Previous Accidents</label>
-                    <input type="number" name="Previous_Accidents" min="0" required>
-                </div>
-
-                <div>
-                    <label>Pedestrian Density</label>
-                    <input type="number" step="any" name="Pedestrian_Density" min="0" required>
-                </div>
-
-                <div>
-                    <label>Emergency Response Distance (km)</label>
-                    <input type="number" step="any" name="Emergency_Response_Distance_km" min="0" required>
+                <div class="stat">
+                    <strong>10K</strong>
+                    <span>Training Dataset*</span>
                 </div>
 
             </div>
 
-            <button type="submit">Predict Accident Risk</button>
-        </form>
+        </section>
 
-        {% if result %}
-        <div class="result">
-            <h2>Predicted Risk: {{ result }}</h2>
-            <h3>Model Confidence: {{ probability }}%</h3>
-        </div>
-        {% endif %}
+        <!-- PREDICTION FORM -->
+        <section class="card">
 
-        {% if error %}
-        <div class="error">{{ error }}</div>
-        {% endif %}
+            <div class="card-header">
 
-    </div>
-</div>
+                <div>
+                    <h2>Accident Risk Analyzer</h2>
+                    <p>
+                        Complete all 18 parameters to generate
+                        your AI-powered risk assessment.
+                    </p>
+                </div>
+
+                <div class="form-progress" id="progressText">
+                    0 / 18 Completed
+                </div>
+
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <form action="/predict" method="POST" id="predictionForm">
+
+                <!-- LOCATION -->
+                <div class="section-title">
+                    01 / Location & Road Conditions
+                </div>
+
+                <div class="grid">
+
+                    <div class="field">
+                        <label for="City">City</label>
+                        <select name="City" id="City" required>
+                            <option value="" selected disabled>Select City</option>
+                            <option value="Ahmedabad">Ahmedabad</option>
+                            <option value="Bengaluru">Bengaluru</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Jaipur">Jaipur</option>
+                            <option value="Kolkata">Kolkata</option>
+                            <option value="Lucknow">Lucknow</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Pune">Pune</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="Road_Type">Road Type</label>
+                        <select name="Road_Type" id="Road_Type" required>
+                            <option value="" selected disabled>Select Road Type</option>
+                            <option value="Highway">Highway</option>
+                            <option value="Expressway">Expressway</option>
+                            <option value="Urban Road">Urban Road</option>
+                            <option value="Residential">Residential</option>
+                            <option value="Intersection">Intersection</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="Road_Condition">Road Condition</label>
+                        <select name="Road_Condition" id="Road_Condition" required>
+                            <option value="" selected disabled>Select Condition</option>
+                            <option value="Good">Good</option>
+                            <option value="Average">Average</option>
+                            <option value="Poor">Poor</option>
+                            <option value="Under Construction">Under Construction</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- WEATHER -->
+                <div class="section-title">
+                    02 / Weather & Environment
+                </div>
+
+                <div class="grid">
+
+                    <div class="field">
+                        <label for="Weather_Condition">Weather Condition</label>
+                        <select name="Weather_Condition" id="Weather_Condition" required>
+                            <option value="" selected disabled>Select Weather</option>
+                            <option value="Clear">Clear</option>
+                            <option value="Cloudy">Cloudy</option>
+                            <option value="Fog">Fog</option>
+                            <option value="Rain">Rain</option>
+                            <option value="Heavy Rain">Heavy Rain</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="Visibility_km">Visibility (km)</label>
+                        <input
+                            type="number"
+                            step="any"
+                            name="Visibility_km"
+                            id="Visibility_km"
+                            min="0"
+                            placeholder="e.g. 5"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="Rainfall_mm">Rainfall (mm)</label>
+                        <input
+                            type="number"
+                            step="any"
+                            name="Rainfall_mm"
+                            id="Rainfall_mm"
+                            min="0"
+                            placeholder="e.g. 20"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="Temperature_C">Temperature (°C)</label>
+                        <input
+                            type="number"
+                            step="any"
+                            name="Temperature_C"
+                            id="Temperature_C"
+                            placeholder="e.g. 28"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <!-- TIME -->
+                <div class="section-title">
+                    03 / Time & Day Information
+                </div>
+
+                <div class="grid">
+
+                    <div class="field">
+                        <label for="Hour">Hour (0–23)</label>
+                        <input
+                            type="number"
+                            name="Hour"
+                            id="Hour"
+                            min="0"
+                            max="23"
+                            placeholder="e.g. 18"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="Day_of_Week">Day of Week</label>
+                        <select name="Day_of_Week" id="Day_of_Week" required>
+                            <option value="" selected disabled>Select Day</option>
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                            <option value="Sunday">Sunday</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="Is_Weekend">Is Weekend?</label>
+                        <select name="Is_Weekend" id="Is_Weekend" required>
+                            <option value="" selected disabled>Select Option</option>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- TRAFFIC -->
+                <div class="section-title">
+                    04 / Traffic & Vehicle Data
+                </div>
+
+                <div class="grid">
+
+                    <div class="field">
+                        <label for="Traffic_Volume">Traffic Volume</label>
+                        <input
+                            type="number"
+                            step="any"
+                            name="Traffic_Volume"
+                            id="Traffic_Volume"
+                            min="0"
+                            placeholder="e.g. 1500"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="Average_Speed_kmh">Average Speed (km/h)</label>
+                        <input
+                            type="number"
+                            step="any"
+                            name="Average_Speed_kmh"
+                            id="Average_Speed_kmh"
+                            min="0"
+                            placeholder="e.g. 60"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="Vehicle_Density">Vehicle Density</label>
+                        <input
+                            type="number"
+                            step="any"
+                            name="Vehicle_Density"
+                            id="Vehicle_Density"
+                            min="0"
+                            placeholder="e.g. 70"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="Road_Capacity">Road Capacity</label>
+                        <input
+                            type="number"
+                            step="any"
+                            name="Road_Capacity"
+                            id="Road_Capacity"
+                            min="0"
+                            placeholder="e.g. 2000"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="Traffic_Signal_Delay_min">
+                            Traffic Signal Delay (min)
+                        </label>
+                        <input
+                            type="number"
+                            step="any"
+                            name="Traffic_Signal_Delay_min"
+                            id="Traffic_Signal_Delay_min"
+                            min="0"
+                            placeholder="e.g. 5"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <!-- SAFETY -->
+                <div class="section-title">
+                    05 / Safety & Emergency Factors
+                </div>
+
+                <div class="grid">
+
+                    <div class="field">
+                        <label for="Previous_Accidents">Previous Accidents</label>
+                        <input
+                            type="number"
+                            name="Previous_Accidents"
+                            id="Previous_Accidents"
+                            min="0"
+                            placeholder="e.g. 8"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="Pedestrian_Density">Pedestrian Density</label>
+                        <input
+                            type="number"
+                            step="any"
+                            name="Pedestrian_Density"
+                            id="Pedestrian_Density"
+                            min="0"
+                            placeholder="e.g. 40"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="Emergency_Response_Distance_km">
+                            Emergency Response Distance (km)
+                        </label>
+                        <input
+                            type="number"
+                            step="any"
+                            name="Emergency_Response_Distance_km"
+                            id="Emergency_Response_Distance_km"
+                            min="0"
+                            placeholder="e.g. 10"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <!-- SUBMIT -->
+                <button
+                    type="submit"
+                    class="predict-button"
+                    id="predictButton"
+                >
+                    <span class="button-content">
+                        <span class="spinner"></span>
+                        <span id="buttonText">
+                            ⚡ ANALYZE ACCIDENT RISK
+                        </span>
+                    </span>
+                </button>
+
+            </form>
+
+            <!-- PREDICTION RESULT -->
+            {% if result %}
+
+            <div
+                class="result {{ result | lower }}"
+                id="predictionResult"
+                role="status"
+            >
+
+                <div class="result-label">
+                    AI PREDICTION COMPLETE
+                </div>
+
+                <div class="risk-indicator">
+                    {% if result == "Low" %}
+                        ✓
+                    {% elif result == "Medium" %}
+                        !
+                    {% elif result == "High" %}
+                        ⚠
+                    {% else %}
+                        ◉
+                    {% endif %}
+                </div>
+
+                <h2 class="risk-value">
+                    {{ result }} Risk
+                </h2>
+
+                <p class="risk-description">
+
+                    {% if result == "Low" %}
+
+                        The model estimates a relatively low accident
+                        risk for the provided traffic and road conditions.
+
+                    {% elif result == "Medium" %}
+
+                        The model estimates a moderate accident risk.
+                        Exercise additional caution under these conditions.
+
+                    {% elif result == "High" %}
+
+                        The model estimates elevated accident risk
+                        for the provided conditions. Extra caution
+                        is recommended.
+
+                    {% else %}
+
+                        Prediction generated successfully.
+
+                    {% endif %}
+
+                </p>
+
+                <div class="confidence-header">
+                    <span>MODEL CONFIDENCE</span>
+                    <strong>{{ probability }}%</strong>
+                </div>
+
+                <div class="confidence-track">
+                    <div
+                        class="confidence-fill"
+                        id="confidenceFill"
+                        data-confidence="{{ probability }}"
+                    ></div>
+                </div>
+
+                <p class="disclaimer">
+                    This prediction is based on a machine learning model
+                    trained using synthetic traffic data. Confidence
+                    represents the model's estimated probability for
+                    the predicted class, not its overall accuracy.
+                    Results should not be used as a substitute
+                    for real-world road safety assessments.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+            <!-- ERROR -->
+            {% if error %}
+
+            <div class="error" role="alert">
+                ⚠ {{ error }}
+            </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            <span>TRAFFICAI</span> —
+            Traffic Accident Risk Prediction Using Machine Learning
+        </p>
+
+        <p>
+            Built with Python, Scikit-learn, Flask & Machine Learning
+        </p>
+
+        <p>
+            *10,000 synthetic records after data cleaning.
+        </p>
+    </footer>
+
+    <script>
+
+        // FORM PROGRESS TRACKER
+
+        const form = document.getElementById("predictionForm");
+
+        const fields = Array.from(
+            form.querySelectorAll("input, select")
+        );
+
+        const progressText = document.getElementById("progressText");
+        const progressFill = document.getElementById("progressFill");
+
+        function updateProgress() {
+
+            let completed = 0;
+
+            fields.forEach(field => {
+
+                if (field.value.trim() !== "") {
+                    completed++;
+                }
+
+            });
+
+            const percentage = (completed / fields.length) * 100;
+
+            progressText.textContent =
+                `${completed} / ${fields.length} Completed`;
+
+            progressFill.style.width = percentage + "%";
+
+        }
+
+        fields.forEach(field => {
+
+            field.addEventListener("input", updateProgress);
+            field.addEventListener("change", updateProgress);
+
+        });
+
+        updateProgress();
+
+
+        // AUTOMATIC WEEKEND SELECTION
+
+        const daySelect = document.getElementById("Day_of_Week");
+        const weekendSelect = document.getElementById("Is_Weekend");
+
+        daySelect.addEventListener("change", function() {
+
+            const selectedDay = this.value;
+
+            if (
+                selectedDay === "Saturday" ||
+                selectedDay === "Sunday"
+            ) {
+                weekendSelect.value = "1";
+            } else {
+                weekendSelect.value = "0";
+            }
+
+            updateProgress();
+
+        });
+
+
+        // LOADING ANIMATION
+
+        const predictButton = document.getElementById("predictButton");
+        const buttonText = document.getElementById("buttonText");
+
+        form.addEventListener("submit", function(event) {
+
+            if (!form.checkValidity()) {
+                return;
+            }
+
+            predictButton.classList.add("loading");
+            predictButton.disabled = true;
+
+            buttonText.textContent = "ANALYZING TRAFFIC DATA...";
+
+        });
+
+
+        // ANIMATED CONFIDENCE METER
+
+        const confidenceFill = document.getElementById("confidenceFill");
+
+        if (confidenceFill) {
+
+            const rawConfidence = Number(
+                confidenceFill.dataset.confidence
+            );
+
+            const confidence = Number.isFinite(rawConfidence)
+                ? Math.min(100, Math.max(0, rawConfidence))
+                : 0;
+
+            requestAnimationFrame(() => {
+
+                setTimeout(() => {
+                    confidenceFill.style.width = confidence + "%";
+                }, 250);
+
+            });
+
+        }
+
+
+        // AUTOMATIC SCROLL TO RESULT
+
+        const predictionResult = document.getElementById(
+            "predictionResult"
+        );
+
+        if (predictionResult) {
+
+            setTimeout(() => {
+
+                predictionResult.scrollIntoView({
+                    behavior: window.matchMedia(
+                        "(prefers-reduced-motion: reduce)"
+                    ).matches ? "auto" : "smooth",
+                    block: "center"
+                });
+
+            }, 400);
+
+        }
+
+    </script>
+
 </body>
 </html>
