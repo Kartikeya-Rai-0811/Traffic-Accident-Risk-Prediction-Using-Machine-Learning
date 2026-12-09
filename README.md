@@ -76,3 +76,18 @@ Medium-risk classification remains comparatively weaker.
 
 - artifacts/model.pkl
 - artifacts/label_encoder.pkl
+## Live Deployment
+
+The Traffic Accident Risk Prediction application is deployed on Render.
+
+Live Website: https://traffic-accident-risk-prediction-using.onrender.com
+
+### Project Results
+- Dataset: 10,000 records after cleaning
+- Selected Model: Logistic Regression
+- Best Cross-Validation AUC: 0.8271
+- Final Test AUC: 0.8307
+- Test Accuracy: 67%
+- Deployment: Flask + Gunicorn + Render
+
+The application predicts Low, Medium, or High accident risk based on traffic, road, and weather conditions.
